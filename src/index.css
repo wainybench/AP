@@ -1,13 +1,23 @@
 @import "tailwindcss";
 @import 'lenis/dist/lenis.css';
+@import url('https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 @theme {
-  /* The "Navy Aviation" Design System */
-  --color-ajc-navy: #1A222C;    /* The deep background from your image */
-  --color-ajc-surface: #24303E; /* Slightly lighter navy for the modal panel */
-  --color-ajc-sky: #38BDF8;     /* Bright aviation blue for buttons/hovers */
-  --color-ajc-white: #FFFFFF;   /* Primary text and logo */
-  --color-ajc-slate: #94A3B8;   /* Muted gray-blue for secondary text/paragraphs */
+  --color-ajc-navy: #1A222C;
+  --color-ajc-surface: #24303E;
+  --color-ajc-sky: #38BDF8;
+  --color-ajc-white: #FFFFFF;
+  --color-ajc-slate: #94A3B8;
+
+  /*fonts*/
+  --font-handwriting: "Shadows Into Light", cursive;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-lora: "Lora", serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-uber: "Uber Move", "Azo Sans Uber", sans-serif;
 }
 
 html.lenis,
@@ -38,14 +48,19 @@ html.lenis body {
 }
 
 /* no scrollbar globally */
-html, body, #root {
-  -ms-overflow-style: none;  
+html,
+body,
+#root {
+  -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar {
   display: none;
 }
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -59,6 +74,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
   &:hover {
     border-color: var(--accent-border);
   }
+
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -90,8 +106,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
     z-index: 1;
     top: 34px;
     height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
   }
 
   .vite {
@@ -99,8 +114,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
   }
 }
 
@@ -123,9 +137,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
   border-top: 1px solid var(--border);
   text-align: left;
 
-  & > div {
+  &>div {
     flex: 1 1 0;
     padding: 32px;
+
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
@@ -178,6 +193,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
     &:hover {
       box-shadow: var(--shadow);
     }
+
     .button-icon {
       height: 18px;
       width: 18px;
@@ -204,6 +220,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
+
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -225,6 +242,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #root::-webkit-scrollbar {
     left: 0;
     border-left-color: var(--border);
   }
+
   &::after {
     right: 0;
     border-right-color: var(--border);
