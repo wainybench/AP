@@ -60,7 +60,7 @@ export default function App() {
     <footer>
       <a className="brand" href="#club"><img src="AEROLOGO.avif" alt="Aero JC home"/></a>
       <a className="brand" href="https://www.jssstuniv.in/"><img src="UniLogo.avif" alt="Aero JC home"/></a>
-      <p>Aero JC · SJCE, Mysuru<br/>Prooj by Mac ;D</p>
+      <p>AeroJC  <br/>SJCE, Mysuru<br/>Prooj by Mac ;D</p>
       <a href="https://www.aerojc.in/">Official website ↗</a>
       <button onClick={() => scroll(0)}>Back to top ↑</button>
     </footer>

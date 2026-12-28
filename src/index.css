@@ -151,9 +151,9 @@ h2:not(.label, .micro), .gallery h1, #contact h3 {
 .partners:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
 .partners li { flex: 1 0 0; min-width: 0; padding: 0 3vw; scroll-snap-align: start; mix-blend-mode: multiply }
 .partners li + li { border-left: 1px solid #b69a5959 }
-.partners img { height: clamp(86px,8vw,155px); object-fit: contain; filter: grayscale(1) }
+.partners img { height: clamp(86px,8vw,155px); object-fit: contain; filter: grayscale(0) }
 .partners img[alt="SOLIDWORKS"] { transform: scale(1.65); clip-path: inset(30% 0) }
-.partners img[alt="Ansys"] { filter: grayscale(1) brightness(.68) }
+.partners img[alt="Ansys"] { filter: grayscale(0) brightness(.68) }
 /* keep these display rules or the letters just sit there even with gsap running */
 .reveal-line-mask, .reveal-line { display: block }
 .reveal-line-mask { overflow-clip-margin: .08em }
