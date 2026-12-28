@@ -51,7 +51,7 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
           }, {
             yPercent: 0,
             rotationX: 0,
-            ease: 'power1.inOut',
+            ease: 'power3.inOut',
             duration: 1,
             scrollTrigger: {
               trigger: target,

@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Reveal from './Reveal'
-import { award, florida, workshop, launch, team2018, badge2019, team2022, team2023 } from './photos'
+import { award, florida, workshop, ld, team2018, badge2019, team2022, team2023 } from './photos'
 import './achievements.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -140,7 +140,7 @@ export default function Achievements({ scroll }) {
         <Reveal level="p" by="lines">We build airframes, wire up avionics and test each aircraft together. On campus, we help other students build their first RC planes.</Reveal>
       </div>
       <Photo className="testing" src={workshop} alt="Club members cutting foam at a workbench" caption="In the workshop"/>
-      <Photo className="travel" src={launch} alt="The team watching an aircraft launch across the field" caption="Launch day"/>
+      <Photo className="travel" src={ld} alt="The team watching an aircraft launch across the field" caption="Launch day"/>
     </article>
   </section>
 }
