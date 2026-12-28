@@ -136,7 +136,7 @@ export default function Achievements({ scroll }) {
     <article id="moment-Today" className="archive-row present">
       <div className="archive-copy">
         <Reveal level="p" className="label">Today</Reveal>
-        <Reveal level="h3"><em>40+ students.</em> One team.</Reveal>
+        <Reveal level="h3">From workshop to <em>runway.</em></Reveal>
         <Reveal level="p" by="lines">We build airframes, wire up avionics and test each aircraft together. On campus, we help other students build their first RC planes.</Reveal>
       </div>
       <Photo className="testing" src={workshop} alt="Club members cutting foam at a workbench" caption="In the workshop"/>

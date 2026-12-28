@@ -13,7 +13,7 @@
   padding-bottom: 16px;
 }
 .archive-header h2 {
-  font: 700 clamp(28px, 3.6vw, 72px)/1.15 var(--display);
+  font: 900 clamp(28px, 3.6vw, 72px)/1.15 var(--display);
   letter-spacing: -.02em;
 }
 .archive-years { gap: clamp(12px, 2vw, 42px) }
@@ -35,7 +35,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 700 clamp(19px, 1.65vw, 32px)/1.2 var(--display);
+  font: 900 clamp(19px, 1.65vw, 32px)/1.2 var(--display);
   letter-spacing: .05em;
 }
 .archive-copy .label::after {
@@ -49,7 +49,7 @@
     repeating-linear-gradient(to right, currentColor 0 .32em, transparent .32em .54em) left center / 72% 1px no-repeat;
 }
 .archive-copy h3 {
-  font: 700 clamp(36px, 4.25vw, 100px)/1.12 var(--display);
+  font: 900 clamp(36px, 4.25vw, 100px)/1.12 var(--display);
   letter-spacing: -.025em;
   text-transform: uppercase;
   text-wrap: balance;
