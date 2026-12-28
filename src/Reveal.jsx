@@ -25,7 +25,7 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
         wordsClass: 'reveal-word',
         charsClass: 'reveal-char',
         autoSplit: true,
-        // Return the tween so SplitText can restore progress after a reflow.
+        // return this so resizing the window doesn't restart the reveal
         onSplit(parts) {
           const paragraph = by === 'lines'
           if (!scrollReveal) {
@@ -44,7 +44,7 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
               },
             })
           }
-          // Keep the mask stationary while scroll progress lifts its contents.
+          // move just the text up and leave the mask where it is
           return gsap.fromTo(parts[by], {
             yPercent: 120,
             rotationX: paragraph ? 0 : -12,

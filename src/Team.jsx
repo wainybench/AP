@@ -1,4 +1,4 @@
-// The outline follows the skyline and heads in gal1.avif, in its native 1080 × 810 coordinates.
+// traced around everyone's heads in gal1.avif (1080 × 810). redo this if we change the photo
 export default function Team() {
   return <svg className="team" viewBox="0 0 1080 810" aria-hidden="true">
     <defs>

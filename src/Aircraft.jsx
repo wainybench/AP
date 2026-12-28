@@ -6,7 +6,7 @@ const views = [
   ['Side view', 0, 0],
 ]
 
-// Orthographic projection of a model airframe. X runs from nose to tail.
+// x goes from the nose to the tail, same for all the views
 function Drawing({ view }) {
   const [, yaw, pitch] = views[view]
   const { sin, cos, PI } = Math
@@ -63,7 +63,7 @@ function Drawing({ view }) {
   wing(-1,true)
   wing(-1)
   if(view===1) { wing(1,true); wing(1) } else gear(1)
-  // Bulkheads, longerons and canopy
+  // here's the frame and the canopy
   const stations = [[-222,16,16,0],[-206,24,24,0],[-181,28,28,0],[-145,30,30,0],
     [-118,31,32,1],[-94,30,39,8],[-65,29,43,12],[-38,27,42,12],[-7,25,36,9],
     [28,23,28,5],[68,20,22,2],[110,16,17,2],[150,12,14,3],[190,9,11,4],[230,6,8,5],[length,3,5,6]]
@@ -86,7 +86,7 @@ function Drawing({ view }) {
   line([[230,0,90],[241,0,11]],1.3)
   if(view===0) wing(1)
   else line([[-151,0,-9],[21,0,-9]],3)
-  // Spinner, propeller and swept circle
+  // spinner, prop and the circle the tips trace out
   line(ring(-229,103),.85,'none','5 5')
   for(const s of [-1,1]){
     face([[0,0],[3,29],[8,69],[6,98],[0,101],[-6,87],[-8,53],[-4,9]]

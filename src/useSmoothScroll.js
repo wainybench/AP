@@ -12,7 +12,7 @@ export default function useSmoothScroll() {
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const lenis = new Lenis({ autoRaf: false, lerp: .105, smoothWheel: true })
       engine.current = lenis
-      // Keep scrolling and all scroll-linked animations on one clock.
+      // let gsap run lenis too so the scroll and animations stay in sync
       const tick = seconds => lenis.raf(seconds * 1000)
       gsap.ticker.add(tick)
       lenis.on('scroll', ScrollTrigger.update)

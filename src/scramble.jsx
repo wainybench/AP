@@ -8,7 +8,7 @@ const ScrambleText = ({ text }) => {
   const triggerScramble = () => {
     let iteration = -3;
 
-    // Clear any currently running animation so they don't overlap
+    // stop the last scramble in case you hover again
     clearInterval(intervalRef.current);
 
     intervalRef.current = setInterval(() => {
@@ -24,19 +24,18 @@ const ScrambleText = ({ text }) => {
           .join('')
       );
 
-      // Stop the interval once the word is fully revealed
+      // all the letters are back, we're done
       if (iteration >= text.length) {
         clearInterval(intervalRef.current);
-        // Force the final text just to be safe
+        // make sure we end on the actual word
         setDisplayText(text); 
       }
 
-      iteration += 0.7 ; // Increase by 0.2 to slow down the reveal a bit, adjust as needed
-    }, 40); // Adjust the interval time for faster/slower scrambling effect
+      iteration += 0.7 ; // lower this if the letters come back too fast
+    }, 40); // how many ms to wait between shuffles
   };
 
-  // We still use a small useEffect just to clean up the interval 
-  // if the user navigates away from the page while it is animating
+  // stop shuffling if we leave halfway through
   useEffect(() => {
     return () => clearInterval(intervalRef.current);
   }, []);
@@ -44,7 +43,7 @@ const ScrambleText = ({ text }) => {
   return (
     <span 
       onMouseEnter={triggerScramble}
-      className="font-sans font-extrabold text-black tracking-widest cursor-default inline-block" // Added cursor-default to indicate it's not clickable, and inline-block to prevent layout shift when scrambling
+      className="font-sans font-extrabold text-black tracking-widest cursor-default inline-block" // just hover, nothing to click here
     >
       {displayText}
     </span>
