@@ -1,0 +1,70 @@
+.members {
+  background: var(--forest);
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+}
+.members-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3vw, 58px);
+}
+.members-heading h2:not(.label, .micro) { font-size: min(8.6vw, 172px); line-height: 1.2 }
+.members-heading .micro { font-size: clamp(13px, 1.5vw, 24px); white-space: nowrap }
+.members ul {
+  display: grid;
+  margin: 0;
+  list-style: none;
+  column-gap: 2vw;
+}
+.faculty {
+  grid-template-columns: repeat(2, 1fr);
+  padding: clamp(18px, 2vw, 40px) 0;
+  border-block: 1px solid #ffffff40;
+}
+.faculty li { display: flex; align-items: center; gap: 1.5vw }
+.members li img {
+  width: clamp(68px, 7vw, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+.members h3 { font: 900 clamp(20px, 2vw, 38px)/1.18 var(--display) }
+.members li p {
+  margin-top: .45em;
+  font-size: clamp(14px, 1.2vw, 21px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.members .students {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: clamp(36px, 5vw, 90px) 0;
+  text-align: center;
+  row-gap: clamp(32px, 4.5vw, 86px);
+}
+.students li { width: calc((100% - 6vw) / 4) }
+.students li img { width: 78%; margin: 0 auto clamp(14px, 1.5vw, 28px) }
+.club-photo { border-top: 1px solid #ffffff40; padding-top: 4vw }
+.club-photo h3 {
+  font-size: clamp(26px, 5vw, 112px);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  margin-bottom: 2.5vw;
+}
+.club-photo img { border-radius: var(--panel-radius); aspect-ratio: 1599/907; object-fit: contain }
+@media (max-width: 1000px) {
+  .students li { width: calc((100% - 4vw) / 3) }
+}
+@media (max-width: 680px) {
+  .members ul { column-gap: 16px; text-align: center }
+  .members h3 { font-size: clamp(17px, 4.3vw, 22px) }
+  .members li p { font-size: 14px }
+  .faculty li { flex-direction: column; gap: 12px }
+  .students li { width: calc((100% - 16px) / 2) }
+  .students li img { width: 90% }
+  .club-photo { padding-top: 32px }
+  .club-photo h3 { font-size: 7.5vw; margin-bottom: 18px }
+}
