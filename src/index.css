@@ -7,11 +7,11 @@
 * { box-sizing: border-box }
 :root {
   --text: #fff;
-  --accent: #e4bb68;
-  --blockwipe: #d4d4d4;
-  --cream: #f8f0da;
-  --forest: #173f32;
-  --dark: #091f19;
+  --dark: #07182b;
+  --forest: #0f3557;
+--cream: #eef4f8;
+--accent: #ff8a1f;
+--blockwipe: #f3f1ec;
   --display: 'Big Shoulders Display', Impact, sans-serif;
   --body: Barlow, Arial, sans-serif;
   --edge: 4.6vw;
@@ -67,7 +67,7 @@ nav a { padding: 12px 0 }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   height: 100svh; min-height: 51vw;
-  background: linear-gradient(#234738 40%,var(--dark) 75%);
+  background: linear-gradient(#1d4a70 40%,var(--dark) 75%);
 }
 .team {
   display: block; width: 100%; position: absolute; z-index: -2;
@@ -76,7 +76,7 @@ nav a { padding: 12px 0 }
 .wordmark { font: 900 260px var(--display); letter-spacing: -5px }
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg,#091f1991,transparent 25%,transparent 52%,#091f19df 94%,var(--dark));
+  background: linear-gradient(180deg,#07182b,transparent 25%,transparent 52%,#07182b 94%,var(--dark));
 }
 .hero-bottom {
   position: absolute; inset: auto var(--edge) 5.5%;
@@ -156,7 +156,7 @@ h2:not(.label, .micro), .gallery h1, #contact h3 {
 .partners {
   display: flex; align-items: center; margin: 5vw 0; padding: 2.5vw 0;
   list-style: none; overflow-x: auto; scroll-snap-type: x proximity;
-  border-radius: var(--panel-radius);
+  border-radius: var(--cream);
   background: linear-gradient(115deg, #fbf6e8, var(--cream) 55%, #ede1c3);
   box-shadow: var(--raised-shadow), inset 0 0 0 1px #fff9e4;
   outline: 1px solid #b69a594f;
@@ -193,7 +193,7 @@ h2:not(.label, .micro), .gallery h1, #contact h3 {
 footer { gap: 3vw; padding: 3vw var(--edge); font-size: 14px; line-height: 1.5 }
 footer p { margin-right: auto; color: var(--text) }
 dialog { width: min(92vw,1100px); background: transparent; color: var(--text); border: 0; padding: 0 }
-dialog::backdrop { background: #091f19f5 }
+dialog::backdrop { background: #1d4a70 }
 body:has(dialog[open]) { overflow: hidden }
 dialog img, dialog video { max-height: 72svh; object-fit: contain; border-radius: 16px; width: auto; max-width: 100%; margin-inline: auto }
 .close { display: block; margin-left: auto; padding: 14px 6px; outline-offset: -4px }
@@ -286,7 +286,7 @@ dialog .row { margin-top: 14px; gap: 12px }
   inset: auto 0 0;
   padding: 22% 6% 6%;
   color: var(--text);
-  background: linear-gradient(transparent, #061c16ed);
+  background: linear-gradient(transparent, #1d4a70);
   opacity: var(--selected,0);
   transition: opacity .2s;
   font: 600 clamp(10px,1vw,18px)/1.1 var(--body);
