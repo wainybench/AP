@@ -16,6 +16,7 @@
   font: 700 clamp(28px, 3.6vw, 72px)/1.15 var(--display);
   letter-spacing: -.02em;
 }
+.archive-years { gap: clamp(12px, 2vw, 42px) }
 .archive-years button {
   padding: 12px 0;
   font-weight: 600;
@@ -83,6 +84,18 @@
 .portrait { grid-column: 10/-1; align-self: start }
 .portrait .archive-frame { aspect-ratio: 4/5; object-position: center 65% }
 .portrait img { object-position: center 62% }
+.season .archive-copy { grid-column: 1/6 }
+.season-photo { grid-column: 7/-1 }
+.season-photo .archive-frame { aspect-ratio: 1.55 }
+@media (min-width: 761px) {
+  #moment-2018 .season-photo { grid-column: 1/8 }
+  #moment-2018 .archive-copy { grid-column: 9/-1 }
+  #moment-2019 .season-photo { grid-column: 8/12 }
+  #moment-2019 .archive-copy { grid-column: 2/7 }
+  #moment-2023 .season-photo { grid-column: 2/7 }
+  #moment-2023 .archive-copy { grid-column: 8/-1 }
+}
+#moment-2019 .archive-frame, #moment-2023 .archive-frame { aspect-ratio: 1 }
 .award .archive-copy { grid-column: 1/5 }
 .trophy { grid-column: 5/10 }
 .competition { grid-column: 10/-1; align-self: start }
@@ -105,7 +118,8 @@
 @media (max-width: 760px) {
   #achievements { padding-bottom: 72px }
   .archive-header { align-items: start; flex-direction: column; gap: 10px; padding-bottom: 4px }
-  .archive-years { width: 100%; justify-content: space-between }
+  .archive-years { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 }
+  .archive-years button { text-align: left }
   .archive-row {
     grid-template-columns: repeat(5, minmax(0,1fr));
     padding-top: 50px;
@@ -114,6 +128,7 @@
   .archive-row .archive-copy { grid-column: 1/-1; grid-row: 1; padding: 0 }
   .archive-copy h3 { font-size: clamp(42px, 10vw, 66px); max-width: 15ch }
   .archive-row figure { grid-row: 2; margin: 0 }
+  .season .season-photo { grid-column: 1/-1 }
   .archive-row figcaption { margin-top: 8px; line-height: 1.35 }
   .field, .trophy { grid-column: 1/4 }
   .portrait, .competition { grid-column: 4/-1; align-self: end }

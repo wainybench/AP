@@ -48,6 +48,7 @@ export default function App() {
       <a className="brand" href="#club" onClick={() => setOpen(false)}>
         <img src="AEROLOGO.avif" alt="Aero JC home"/>
       </a>
+      
       <nav className={open ? 'open' : ''} id="navigation" onClick={() => setOpen(false)}>
         {Object.entries(links).map(([href,label]) =>
           <a key={href} href={href}>{label}</a>)}
@@ -58,7 +59,8 @@ export default function App() {
     {gallery ? <Gallery/> : <Home scroll={scroll}/>}
     <footer>
       <a className="brand" href="#club"><img src="AEROLOGO.avif" alt="Aero JC home"/></a>
-      <p>Aero JC · SJCE, Mysuru<br/>Unofficial student project</p>
+      <a className="brand" href="https://www.jssstuniv.in/"><img src="UniLogo.avif" alt="Aero JC home"/></a>
+      <p>Aero JC · SJCE, Mysuru<br/>Prooj by Mac ;D</p>
       <a href="https://www.aerojc.in/">Official website ↗</a>
       <button onClick={() => scroll(0)}>Back to top ↑</button>
     </footer>

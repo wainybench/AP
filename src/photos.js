@@ -1,0 +1,16 @@
+import award from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_2024_Florida/design_report_3rd_place_award_in_hand.jpg'
+import florida from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_2024_Florida/three_members_with_award_aircraft_and_flag.jpg'
+import wing from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_2025_Texas/member_building_balsa_wing_outdoors.jpg'
+import frames from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_2025_Texas/member_working_among_balsa_frames.jpg'
+import texas from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_2025_Texas/team_with_flags_and_three_black_aircraft.jpg'
+import team2018 from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_Earlier_Years/2018_team_with_india_flag_on_airfield.jpg'
+import team2022 from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_Earlier_Years/2022_team_with_faculty_and_aircraft.jpg'
+import team2023 from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/SAE_Aero_Design_Earlier_Years/2023_team_with_red_delta_aircraft.jpg'
+import display from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Outreach_and_Visits/aircraft_and_design_drawings_display.jpg'
+import launch from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Team_Group_Photos/team_backs_to_camera_launching_aircraft.jpg'
+import workshop from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Workshop_and_Flight_Testing/members_cutting_foam_in_workshop.jpg'
+import repairs from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Workshop_and_Flight_Testing/members_fixing_blue_aircraft_outdoors.jpg'
+
+import badge2019 from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Achievement_Badges/SAE_Aero_Design_2019_California_badge.png'
+
+export { award, florida, wing, frames, texas, team2018, badge2019, team2022, team2023, display, launch, workshop, repairs }
