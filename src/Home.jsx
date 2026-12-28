@@ -5,6 +5,7 @@ import Reveal from './Reveal'
 import Team from './Team'
 import Preview from './horiscroll'
 import Achievements from './AchieveScroll'
+import Members from './Members.jsx'
 
 import solidworks from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/SolidWorks_logo.png'
 import ansys from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/Ansys_logo.png'
@@ -79,6 +80,7 @@ export default function Home({ scroll }) {
       <video playsInline controls preload="none" src="ajc25east.mp4"/>
     </dialog>
     <Achievements scroll={scroll}/>
+    <Members/>
     <Preview/>
     <section className="sponsors pad" id="sponsors">
       <Reveal>Our sponsors</Reveal>

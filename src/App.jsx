@@ -3,7 +3,25 @@ import useSmoothScroll from './useSmoothScroll'
 import Home from './Home'
 import Gallery from './Gallery'
 
-const links = { '#club':'The club', '#achievements':'Achievements', '#gallery':'Gallery', '#sponsors':'Sponsors' }
+const links = { '#club':'The club', '#achievements':'Achievements', '#team':'Team', '#gallery':'Gallery', '#sponsors':'Sponsors' }
+
+function startEdgeDrag(event, scroll) {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return
+  const edge = event.currentTarget
+  const startY = event.clientY
+  const startScroll = window.scrollY
+  const ratio = document.documentElement.scrollHeight / window.innerHeight
+  edge.setPointerCapture(event.pointerId)
+  edge.onpointermove = e => {
+    if (e.pointerId === event.pointerId) {
+      scroll(startScroll + (e.clientY - startY) * ratio, true)
+    }
+  }
+  edge.onlostpointercapture = () => {
+    edge.onpointermove = null
+    edge.onlostpointercapture = null
+  }
+}
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -44,6 +62,7 @@ export default function App() {
   }, [hash, gallery, scroll])
 
   return <>
+    <div className="scroll-edge" aria-hidden="true" onPointerDown={e => startEdgeDrag(e, scroll)}/>
     <header className={gallery ? 'solid' : ''} onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
       <a className="brand" href="#club" onClick={() => setOpen(false)}>
         <img src="AEROLOGO.avif" alt="Aero JC home"/>
@@ -60,7 +79,7 @@ export default function App() {
     <footer>
       <a className="brand" href="#club"><img src="AEROLOGO.avif" alt="Aero JC home"/></a>
       <a className="brand" href="https://www.jssstuniv.in/"><img src="UniLogo.avif" alt="Aero JC home"/></a>
-      <p>AeroJC  <br/>SJCE, Mysuru<br/>Prooj by Mac ;D</p>
+      <p>AeroJC  <br/>SJCE, Mysuru<br/>Proj by <a href="https://github.com/wainybench/"><u>Mac</u></a> ;D</p>
       <a href="https://www.aerojc.in/">Official website ↗</a>
       <button onClick={() => scroll(0)}>Back to top ↑</button>
     </footer>
