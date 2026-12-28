@@ -6,7 +6,7 @@ import Team from './Team'
 import Preview from './horiscroll'
 import Achievements from './AchieveScroll'
 
-// The repeated SOLIDWORKS entries reserve space for future sponsors.
+// yep, solidworks is here 4 times for now. swap these out as we get sponsors
 const sponsors = [
   ...Array(4).fill({ name: 'SOLIDWORKS', logo: 'SWlogo.png' }),
   { name: 'SJCE-STEP', logo: 'steplogo.png' },
@@ -20,8 +20,7 @@ export default function Home({ scroll }) {
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const find = gsap.utils.selector(page)
       const title = find('.wordmark')[0]
-      // SVG dy offsets accumulate. Use the difference between adjacent letters
-      // to keep the original kerning, textLength and skyline mask intact.
+      // dy adds up in svg, so each letter only needs the gap from the last one
       const letters = Array.from(title.textContent, () => ({ offset: 280 }))
       const positionLetters = () => {
         title.setAttribute('dy', letters.map(({ offset }, i) =>

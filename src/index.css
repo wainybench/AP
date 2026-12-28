@@ -99,7 +99,7 @@ h2:not(.label), .gallery h1, #contact h3 {
 .sponsors {
   background: var(--forest);
   border-radius: calc(var(--panel-radius) * 1.5);
-  /* Continue the gallery color behind the upper curves. */
+  /* fill in the top corners with the same cream as the gallery */
   box-shadow: 0 calc(var(--panel-radius) * -1.5) var(--cream);
 }
 .partners {
@@ -115,7 +115,7 @@ h2:not(.label), .gallery h1, #contact h3 {
 .partners li { flex: 0 0 20%; padding: 0 2vw; scroll-snap-align: start; mix-blend-mode: multiply }
 .partners li + li { border-left: 1px solid #b69a5959 }
 .partners img { height: clamp(86px,8vw,155px); object-fit: contain; filter: grayscale(1) }
-/* SplitText leaves span display modes to CSS. Inline text cannot translate or clip. */
+/* keep these display rules or the letters just sit there even with gsap running */
 .reveal-line-mask, .reveal-line { display: block }
 .reveal-line-mask { overflow-clip-margin: .08em }
 .reveal-word, .reveal-char { display: inline-block }
@@ -176,7 +176,7 @@ dialog .row { margin-top: 14px; gap: 12px }
   .hero-bottom { gap: 12px }
 }
 
-/* Keep the hit area still while the print lifts out of the fan. */
+/* lift just the photo so it doesn't flicker when you hover near the edge */
 .fan {
   --size: 25%;
   --overlap: -5%;
