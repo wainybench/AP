@@ -83,7 +83,7 @@ nav a { padding: 12px 0 }
 .film:hover .play { transform: scale(1.1) }
 
 .pad { padding: 8vw var(--edge) }
-h2:not(.label), .gallery h1, #contact h3 {
+h2:not(.label, .micro), .gallery h1, #contact h3 {
   font: 700 clamp(54px,9.3vw,200px)/1.12 var(--display);
   text-transform: uppercase; letter-spacing: -.032em;
 }
@@ -96,7 +96,43 @@ h2:not(.label), .gallery h1, #contact h3 {
 .preview :focus-visible, .gallery :focus-visible { outline-color: black }
 .preview .row a { border-color: var(--forest) }
 .preview .row a:hover { color: var(--text); background: var(--forest) }
-.gallery h1 { margin-top: 28px }
+.gallery.pad { padding-block: clamp(32px, 4vw, 72px) 8vw; background: #faf9f5 }
+.gallery h1 { font-size: clamp(52px, 6.5vw, 112px) }
+.gallery-filters {
+  display: flex; align-items: center; gap: clamp(12px, 2.4vw, 40px);
+  margin: clamp(16px, 2vw, 32px) 0 24px;
+  border-bottom: 1px solid #173f3233;
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.gallery-filters button {
+  padding: 14px 0; font-weight: 600; color: #53675e;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.gallery-filters button[aria-pressed="true"], .gallery-filters button:hover {
+  color: var(--forest); border-color: currentColor;
+}
+.gallery-filters span { margin-left: auto; color: #53675e }
+.photo-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 24px);
+}
+.photo-grid button {
+  overflow: hidden; border-radius: clamp(8px, 1vw, 16px);
+  aspect-ratio: 4/3; background: #e6e8e3; cursor: zoom-in;
+}
+.photo-grid img { height: 100%; transition: transform .4s ease }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-grid button:hover img { transform: scale(1.035) }
+}
+@media (max-width: 760px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .gallery-filters { margin-bottom: 16px; justify-content: space-between }
+  .gallery-filters span { display: none }
+}
+@media (max-width: 520px) {
+  .gallery-filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px }
+  .gallery-filters button { padding-inline: 0 }
+}
 .sponsors {
   background: var(--forest);
   border-radius: calc(var(--panel-radius) * 1.5);
@@ -113,9 +149,11 @@ h2:not(.label), .gallery h1, #contact h3 {
   outline-offset: -7px;
 }
 .partners:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
-.partners li { flex: 0 0 20%; padding: 0 2vw; scroll-snap-align: start; mix-blend-mode: multiply }
+.partners li { flex: 1 0 0; min-width: 0; padding: 0 3vw; scroll-snap-align: start; mix-blend-mode: multiply }
 .partners li + li { border-left: 1px solid #b69a5959 }
 .partners img { height: clamp(86px,8vw,155px); object-fit: contain; filter: grayscale(1) }
+.partners img[alt="SOLIDWORKS"] { transform: scale(1.65); clip-path: inset(30% 0) }
+.partners img[alt="Ansys"] { filter: grayscale(1) brightness(.68) }
 /* keep these display rules or the letters just sit there even with gsap running */
 .reveal-line-mask, .reveal-line { display: block }
 .reveal-line-mask { overflow-clip-margin: .08em }
@@ -186,7 +224,6 @@ dialog .row { margin-top: 14px; gap: 12px }
   isolation: isolate;
   margin: 9vw auto 5vw;
 }
-.fan.full { --size: 22%; --overlap: -4.5% }
 .card {
   flex: 0 0 var(--size);
   margin-inline: var(--overlap);
@@ -243,12 +280,8 @@ dialog .row { margin-top: 14px; gap: 12px }
 }
 
 @media(max-width:800px) {
-  .fan, .fan.full { --size: 40%; --overlap: -7%; margin: 17vw auto 7vw }
-  .fan:not(.full) .card:is(:first-child,:last-child) { display: none }
-  .fan.full { flex-wrap: wrap; row-gap: 13vw }
-  .fan.full .card:nth-child(3n+1) { --offset: -1 !important; --distance: 1 !important }
-  .fan.full .card:nth-child(3n+2) { --offset: 0 !important; --distance: 0 !important }
-  .fan.full .card:nth-child(3n) { --offset: 1 !important; --distance: 1 !important }
+  .fan { --size: 40%; --overlap: -7%; margin: 17vw auto 7vw }
+  .fan .card:is(:first-child,:last-child) { display: none }
   .caption { font-size: clamp(9px,2.1vw,13px) }
 }
 @media(prefers-reduced-motion:reduce) {

@@ -6,10 +6,16 @@ import Team from './Team'
 import Preview from './horiscroll'
 import Achievements from './AchieveScroll'
 
-// yep, solidworks is here 4 times for now. swap these out as we get sponsors
+import solidworks from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/SolidWorks_logo.png'
+import ansys from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/Ansys_logo.png'
+import threeZero from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/3_Zero_logo.png'
+import step from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/SJCE_STEP_logo.png'
+
 const sponsors = [
-  ...Array(4).fill({ name: 'SOLIDWORKS', logo: 'SWlogo.png' }),
-  { name: 'SJCE-STEP', logo: 'steplogo.png' },
+  { name: 'SOLIDWORKS', logo: solidworks, url : 'https://www.solidworks.com/' },
+  { name: 'Ansys', logo: ansys, url : 'https://www.ansys.com/' },
+  { name: '3-Zero', logo: threeZero, url : 'https://www.3zero.in/'},
+  { name: 'SJCE-STEP', logo: step, url :'https://www.sjcestep.in/' },
 ]
 
 export default function Home({ scroll }) {
@@ -62,7 +68,7 @@ export default function Home({ scroll }) {
           <Reveal level="p" className="label" by="words">Design. Build. Fly.</Reveal>
           <Reveal level="p" className="intro" by="lines" delay={.15}>We are the only student AeroModelling club in Mysuru. Founded in 2016 and still going strong.</Reveal>
         </div>
-        <a className="scroll" href="#achievements" aria-label="Scroll to achievements">↓</a>
+        {/* <a className="scroll" href="#achievements" aria-label="Scroll to achievements">↓</a> */}
         {/* <button className="film" onClick={playFilm}>
           <span className="play" aria-hidden="true">▶</span> Watch flight
         </button> */}
@@ -77,8 +83,11 @@ export default function Home({ scroll }) {
     <section className="sponsors pad" id="sponsors">
       <Reveal>Our sponsors</Reveal>
       <ul className="partners" aria-label="Sponsors" tabIndex={0}>
-        {sponsors.map(({name, logo}, index) => (
-          <li key={index}><img src={logo} alt={name} loading="lazy"/></li>
+
+        {/* mappin thru the whole spoonsors obj, each has 3 field that is the name logo and the url of their own sites */}
+
+        {sponsors.map(({name, logo, url}) => (
+          <li key={name}><a href={url}><img src={logo} alt={name} loading="lazy"/></a></li>
         ))}
       </ul>
       <div id="contact">
