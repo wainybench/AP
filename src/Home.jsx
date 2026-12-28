@@ -60,12 +60,12 @@ export default function Home({ scroll }) {
       <div className="hero-bottom">
         <div>
           <Reveal level="p" className="label" by="words">Design. Build. Fly.</Reveal>
-          <Reveal level="p" className="intro" by="lines" delay={.15}>We’re the student aeromodelling club at SJCE, Mysuru. Since 2016, we’ve been building and flying radio-controlled aircraft.</Reveal>
+          <Reveal level="p" className="intro" by="lines" delay={.15}>We are the only student AeroModelling club in Mysuru. Founded in 2016 and still going strong.</Reveal>
         </div>
         <a className="scroll" href="#achievements" aria-label="Scroll to achievements">↓</a>
-        <button className="film" onClick={playFilm}>
+        {/* <button className="film" onClick={playFilm}>
           <span className="play" aria-hidden="true">▶</span> Watch flight
-        </button>
+        </button> */}
       </div>
     </section>
     <dialog ref={film} aria-label="SAE Aero Design East flight video" onClose={e=>e.currentTarget.querySelector('video').pause()} onClick={e=>{if(e.target===e.currentTarget)film.current.close()}}>
