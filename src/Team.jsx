@@ -30,7 +30,7 @@ export default function Team() {
     <g clipPath="url(#sky)">
       <g className="title-scroll">
         <text className="wordmark" y="326" x="540" textAnchor="middle" textLength="843" lengthAdjust="spacingAndGlyphs"
-        fill="var(--cream)">AERO<tspan fill="var(--accent)"> JC</tspan></text>
+        fill="var(--text)">AERO JC</text>
       </g>
     </g>
   </svg>
