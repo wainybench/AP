@@ -34,9 +34,8 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
               rotationX: paragraph ? 0 : -12,
               transformOrigin: '50% 100%',
               ease: paragraph ? 'power3.out' : 'power4.out',
-              duration: hero ? (paragraph ? .95 : 1.1) : 1.3,
+              duration: hero ? (paragraph ? .5 : 0.9) : 1.3,
               delay,
-              stagger: by === 'chars' ? .035 : paragraph ? .105 : .075,
               scrollTrigger: {
                 trigger: target,
                 start: 'top bottom',
@@ -52,13 +51,12 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
           }, {
             yPercent: 0,
             rotationX: 0,
-            ease: 'none',
+            ease: 'power1.inOut',
             duration: 1,
-            stagger: { amount: paragraph ? .55 : .95 },
             scrollTrigger: {
               trigger: target,
               start: 'top 96%',
-              end: paragraph ? 'clamp(top 68%)' : 'clamp(top 55%)',
+              end: paragraph ? 'clamp(top 55%)' : 'clamp(top 40%)',
               scrub: .5,
             },
           })

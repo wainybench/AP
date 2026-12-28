@@ -1,4 +1,4 @@
-/.gitignore
+
 /EDITING.md
 
 # npm can get these back and vite can rebuild the site
