@@ -4,11 +4,77 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/avif" href="/AP/AEROLOGO.avif" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aero JC — Aeromodelling Club, SJCE Mysuru</title>
-    <script type="module" crossorigin src="/AP/assets/index-DuocdzKB.js"></script>
-    <link rel="stylesheet" crossorigin href="/AP/assets/index-D95peWxj.css">
+    <title>Aero JC</title>
+    <style>
+      #preflight {
+        position: fixed; inset: 0; z-index: 100;
+        display: grid; justify-items: center; align-content: center; gap: 26px;
+        background: var(--dark, #07182b); color: white;
+      }
+      #preflight img { width: 96px; height: 96px; object-fit: contain }
+      .callsign {
+        display: flex; justify-content: center; gap: .32em;
+        font: 900 min(4.7vw, 72px, 8vh)/1.25 var(--display, Impact, sans-serif);
+        animation: make-room .65s 1s cubic-bezier(.22,1,.36,1) both;
+      }
+      .callsign span {
+        display: flex;
+        animation: spell .35s calc(var(--i) * .1s) ease-out both;
+      }
+      .callsign b {
+        display: grid; font-weight: inherit;
+        animation: expand 1s calc(1.25s + var(--i) * .16s) both;
+      }
+      .callsign i { overflow: hidden; font-style: normal; font-weight: inherit }
+      @keyframes spell {
+        from { opacity: 0; transform: translateY(.3em) }
+        to { opacity: 1; transform: translateY(0) }
+      }
+      @keyframes make-room {
+        from { transform: scale(1.6) }
+        to { transform: scale(1) }
+      }
+      @keyframes expand {
+        from { grid-template-columns: 0fr; opacity: 0 }
+        48%, to { grid-template-columns: 1fr; opacity: 1 }
+      }
+      #preflight svg { width: 180px }
+      #preflight path { animation: takeoff 1.6s ease-in-out infinite }
+      @keyframes takeoff {
+        from { transform: translateX(-32px) }
+        to { transform: translateX(240px) }
+      }
+      #root:not(:empty) + #preflight {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .24s ease-out, visibility 0s .24s;
+      }
+      #root:not(:empty) + #preflight path { animation-play-state: paused }
+      @media (prefers-reduced-motion: reduce) {
+        .callsign, .callsign span, .callsign b { animation: none }
+        #preflight path { animation: none; transform: translateX(104px) }
+        #root:not(:empty) + #preflight { transition: none }
+      }
+    </style>
+    <script type="module" crossorigin src="/AP/assets/index-Ct9JtmK6.js"></script>
+    <link rel="stylesheet" crossorigin href="/AP/assets/index-CDAvgC1W.css">
   </head>
   <body>
     <div id="root"></div>
+    <div id="preflight" role="status" aria-label="Loading Aero JC">
+      <img src="/AP/AEROLOGO.avif" alt="Aero JC" />
+      <div class="callsign" aria-hidden="true">
+        <span style="--i:0">L<b><i>ima</i></b></span>
+        <span style="--i:1">O<b><i>scar</i></b></span>
+        <span style="--i:2">A<b><i>lfa</i></b></span>
+        <span style="--i:3">D<b><i>elta</i></b></span>
+        <span style="--i:4">I<b><i>ndia</i></b></span>
+        <span style="--i:5">N<b><i>ovember</i></b></span>
+        <span style="--i:6">G<b><i>olf</i></b></span>
+      </div>
+      <svg viewBox="0 0 240 28" aria-hidden="true">
+        <line x2="240" y1="14" y2="14" stroke="currentColor" stroke-dasharray="6 6" opacity=".45"/>
+        <path fill="currentColor" d="M31 14Q30 12 25 12H20L14 1H10L13 12 5 13 2 9H0L1 14 0 19H2L5 15 13 16 10 27H14L20 16H25Q30 16 31 14Z"/>
+      </svg>
+    </div>
   </body>
 </html>
