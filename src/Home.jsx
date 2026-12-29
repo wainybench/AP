@@ -12,6 +12,8 @@ import ansys from '../AeroJC_website_photos_labelled/AeroJC_website_photos_label
 import threeZero from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/3_Zero_logo.png'
 import step from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/SJCE_STEP_logo.png'
 
+let titlePlayed = false
+
 const sponsors = [
   { name: 'SOLIDWORKS', logo: solidworks, url : 'https://www.solidworks.com/' },
   { name: 'Ansys', logo: ansys, url : 'https://www.ansys.com/' },
@@ -27,19 +29,24 @@ export default function Home({ scroll }) {
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const find = gsap.utils.selector(page)
       const title = find('.wordmark')[0]
-      // dy adds up in svg, so each letter only needs the gap from the last one
-      const letters = Array.from(title.textContent, () => ({ offset: 280 }))
-      const positionLetters = () => {
-        title.setAttribute('dy', letters.map(({ offset }, i) =>
-          offset - (letters[i - 1]?.offset ?? 0)
-        ).join(' '))
+      if (!titlePlayed) {
+        // dy adds up in svg, so each letter only needs the gap from the last one
+        const letters = Array.from(title.textContent, () => ({ offset: 280 }))
+        const positionLetters = () => {
+          title.setAttribute('dy', letters.map(({ offset }, i) =>
+            offset - (letters[i - 1]?.offset ?? 0)
+          ).join(' '))
+        }
+        positionLetters()
+        gsap.to(letters, {
+          offset: 0, stagger: .065, duration: 1.25, ease: 'power4.out',
+          onUpdate: positionLetters,
+          onComplete: () => {
+            titlePlayed = true
+            title.removeAttribute('dy')
+          },
+        })
       }
-      positionLetters()
-      gsap.to(letters, {
-        offset: 0, stagger: .065, duration: 1.25, ease: 'power4.out',
-        onUpdate: positionLetters,
-        onComplete: () => title.removeAttribute('dy'),
-      })
       gsap.to(find('.title-scroll'), {
         y: -95, opacity: .15, ease: 'none',
         scrollTrigger: { trigger: find('.hero')[0], start: 'top top', end: '65% top', scrub: true },
@@ -83,7 +90,7 @@ export default function Home({ scroll }) {
     <Members/>
     <Preview/>
     <section className="sponsors pad" id="sponsors">
-      <Reveal>Our sponsors</Reveal>
+      <Reveal>Who keeps us flying.</Reveal>
       <ul className="partners" aria-label="Sponsors" tabIndex={0}>
 
         {/* mappin thru the whole spoonsors obj, each has 3 field that is the name logo and the url of their own sites */}
@@ -97,7 +104,7 @@ export default function Home({ scroll }) {
           <Reveal level="h3">Sponsor the team</Reveal>
           <Reveal level="p" by="lines">Help us buy materials, build the next aircraft or get the team to competition.</Reveal>
         </div>
-        <a href="mailto:aerojcteam@gmail.com?subject=Aero%20JC%20sponsorship">Contact us ↗</a>
+        <a href="mailto:aerojcteam@gmail.com?subject=Aero%20JC%20sponsorship">Get in touch</a>
       </div>
     </section>
   </main>

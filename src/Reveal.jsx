@@ -7,6 +7,9 @@ import { blockReveal, textMotion } from './textMotion'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
 
+// keep these when you visit the gallery, clear them on refresh
+const revealed = new Set()
+
 export default function Reveal({ children, level = 'h2', className, by = 'chars', delay = 0 }) {
   const Tag = level
   const element = useRef(null)
@@ -14,6 +17,8 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
   useGSAP(() => {
     const media = gsap.matchMedia()
     const target = element.current
+    const key = JSON.stringify([target.closest('[id]')?.id, level, target.textContent])
+    if (revealed.has(key)) return
     const hero = target.closest('.hero')
     const scrollReveal = !hero && !target.closest('.gallery')
     const wipe = blockReveal && target.closest('#achievements') && !target.matches('figcaption, p.label')
@@ -28,19 +33,26 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
         autoSplit: true,
         // return this so resizing the window doesn't restart the reveal
         onSplit(parts) {
+          if (revealed.has(key)) {
+            if (wipe) parts.lines.forEach(line => { line.style.opacity = '1' })
+            return
+          }
           const paragraph = by === 'lines'
+          const caption = level === 'figcaption'
+          const reveal = {
+            delay,
+            onComplete: () => { revealed.add(key) },
+            scrollTrigger: {
+              trigger: target,
+              start: !scrollReveal ? 'top bottom' : caption ? 'top 98%' : 'top 90%',
+              once: true,
+            },
+          }
           if (wipe) {
-            const cover = paragraph ? .44 : .52
-            const uncover = paragraph ? .58 : .7
-            const stagger = paragraph ? .085 : .12
-            const timeline = gsap.timeline({
-              delay,
-              scrollTrigger: {
-                trigger: target,
-                start: 'top 90%',
-                toggleActions: 'play none none reverse',
-              },
-            })
+            const cover = paragraph ? .4 : .5
+            const uncover = paragraph ? .39 : .69
+            const stagger = paragraph ? 0.085 : .12
+            const timeline = gsap.timeline(reveal)
             parts.masks.forEach((mask, i) => {
               const bar = document.createElement('span')
               bar.className = 'wipe-bar'
@@ -64,12 +76,7 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
               transformOrigin: '50% 100%',
               ease: paragraph ? 'power3.out' : 'power4.out',
               duration: hero ? (paragraph ? .5 : 0.9) : 1.3,
-              delay,
-              scrollTrigger: {
-                trigger: target,
-                start: 'top bottom',
-                toggleActions: 'play none none reverse',
-              },
+              ...reveal,
             })
           }
           // move just the text up and leave the mask where it is
@@ -81,13 +88,8 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
             yPercent: 0,
             rotationX: 0,
             ease: 'power3.inOut',
-            duration: 1,
-            scrollTrigger: {
-              trigger: target,
-              start: 'top 96%',
-              end: paragraph ? 'clamp(top 55%)' : 'clamp(top 40%)',
-              scrub: .5,
-            },
+            duration: caption ? .5 : 1,
+            ...reveal,
           })
         },
       })

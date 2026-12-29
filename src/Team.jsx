@@ -18,15 +18,8 @@ export default function Team() {
           Q202 283 178 286 Q156 288 160 304 L164 326 129 327 115 330
           Q115 305 89 308 Q70 308 69 327 L0 319Z"/>
       </clipPath>
-      <linearGradient id="shade" x2="0" y2="1">
-        <stop stopColor="var(--dark)" stopOpacity=".94"/>
-        <stop offset=".4" stopColor="var(--forest)" stopOpacity=".36"/>
-        <stop offset=".57" stopColor="var(--dark)" stopOpacity=".05"/>
-        <stop offset="1" stopColor="var(--dark)"/>
-      </linearGradient>
     </defs>
-    <image style={{filter: "grayscale(.82) sepia(.24) contrast(1.08)"}} href="gal1.avif" width="1080" height="810"/>
-    <rect width="1080" height="810" fill="url(#shade)"/>
+    <image href="gal1.avif" width="1080" height="810"/>
     <g clipPath="url(#sky)">
       <g className="title-scroll">
         <text className="wordmark" y="326" x="540" textAnchor="middle" textLength="843" lengthAdjust="spacingAndGlyphs"

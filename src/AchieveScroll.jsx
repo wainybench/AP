@@ -14,25 +14,25 @@ const seasons = [
     year: '2018', location: 'California', src: team2018,
     alt: 'The 2018 team holding the Indian flag behind their aircraft at the airfield',
     title: 'Third in technical presentation.',
-    details: 'In California, we placed third for our technical presentation and tenth in Micro Class.',
+    details: 'SAE 2018. In California, we placed third for our technical presentation and tenth in Micro Class.',
   },
   {
     year: '2019', location: 'California', src: badge2019,
     alt: 'California 2019 results badge, also recording fourth overall at the NITTE Aeromodelling Competition',
     title: 'Back in California.',
-    details: 'Our design report took fourth place. We finished sixth in Micro Class and seventh in technical presentation.',
+    details: 'SAE 2019. Our design report took fourth place. We finished sixth in Micro Class and seventh in technical presentation.',
   },
   {
     year: '2022', location: 'Texas', src: team2022,
     alt: 'The 2022 team and faculty gathered around their aircraft',
     title: 'On to Texas.',
-    details: 'We placed fourth in technical presentation, sixth in design report and eighth in mission performance.',
+    details: 'SAE 2022. We placed fourth in technical presentation, sixth in design report and eighth in mission performance.',
   },
   {
     year: '2023', location: 'Texas', src: team2023,
     alt: 'The 2023 team behind their red delta-wing aircraft',
     title: 'The red delta wing.',
-    details: 'Back in Texas, we earned sixth place for our design report and finished eighth overall.',
+    details: 'SAE 2023.Back in Texas, we earned sixth place for our design report and finished eighth overall.',
   },
 ]
 const years = ['2016', ...seasons.map(season => season.year), '2024', '2025', 'Today']
@@ -91,7 +91,7 @@ export default function Achievements({ scroll }) {
     <article id="moment-2016" className="archive-row origins">
       <div className="archive-copy">
         <Reveal level="p" className="label">2016</Reveal>
-        <Reveal level="h3">It started with <em>six students.</em></Reveal>
+        <Reveal level="h3"><em>six students</em> thought why not?</Reveal>
         <Reveal level="p" by="lines">We founded Aero JC in the Mechanical Engineering department at SJCE, Mysuru. That year, we placed ninth in Micro Class at SAE Aero Design in the US.</Reveal>
       </div>
       <Photo className="field" src="gal6.avif" alt="Students assembling an aircraft on the grass" caption="Between test flights"/>
@@ -113,7 +113,7 @@ export default function Achievements({ scroll }) {
       <div className="archive-copy">
         <Reveal level="p" className="label">2024</Reveal>
         <Reveal level="h3"><em>JB</em> in Florida.</Reveal>
-        <Reveal level="p" by="lines">Our design report earned third place in Lakeland, Florida. We took fourth in mission performance and fifth overall in Micro Class.</Reveal>
+        <Reveal level="p" by="lines">SAE 2024. Our design report earned third place in Lakeland, Florida. We took fourth in mission performance and fifth overall in Micro Class.</Reveal>
       </div>
       <Photo className="trophy" src={award} alt="Third-place design report plaque held up at the airfield" caption="SAE Aero Design East, 2024"/>
       <Photo className="competition" src={florida} alt="Three team members with their aircraft, award and the Indian flag" caption="Lakeland, Florida"/>
@@ -123,7 +123,7 @@ export default function Achievements({ scroll }) {
       <div className="archive-copy">
         <Reveal level="p" className="label">2025</Reveal>
         <Reveal level="h3">Back on the <em>flight line.</em></Reveal>
-        <Reveal level="p" by="lines">In Texas, we placed sixth in technical presentation, seventh in design report and eighth in mission performance. This time, we caught the takeoff on camera.</Reveal>
+        <Reveal level="p" by="lines">SAE 2025. In Texas, we placed sixth in technical presentation, seventh in design report and eighth in mission performance. This time, we caught the takeoff on camera.</Reveal>
       </div>
       <figure className="takeoff">
         <div className="archive-frame">
