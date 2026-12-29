@@ -5,9 +5,104 @@
     <link rel="icon" type="image/avif" href="/AEROLOGO.avif" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aero JC</title>
+    <style>
+      #preflight {
+        position: fixed; inset: 0; z-index: 100;
+        display: grid; justify-items: center; align-content: center; gap: 26px;
+        background: var(--dark, #07182b); color: white;
+      }
+      #preflight img {
+        position: absolute; top: 1.3vw; left: var(--edge, 4.6vw);
+        width: clamp(60px,5.25vw,94px);
+      }
+      @media(max-width:800px) {
+        #preflight img { top: 14px; left: 6vw }
+      }
+      .callsign {
+        display: flex; align-items: center; gap: .3em;
+        font: 900 min(6vw, 84px, 9vh)/1.25 var(--display, Impact, sans-serif);
+        --fold: 1.98s;
+        --swap: 2.25s;
+      }
+      .callsign span {
+        display: grid; align-items: baseline; overflow: clip;
+        animation: spell .22s calc(var(--i) * .05s) ease-out both;
+      }
+      .callsign strong, .callsign em {
+        grid-area: 1 / 1; font: inherit; text-align: center;
+        animation: roll-out .32s calc(var(--swap) + var(--i) * .025s) ease-in both;
+      }
+      .callsign em {
+        animation-name: roll-in;
+        animation-duration: .43s;
+        animation-timing-function: ease-out;
+      }
+      .callsign b {
+        grid-area: 1 / 2; display: grid; font-size: .64em; font-weight: inherit;
+        animation: expand .54s calc(.54s + var(--i) * .09s) cubic-bezier(.55,.05,.3,1) both,
+                   fold .31s var(--fold) ease-in-out forwards;
+      }
+      .callsign i { min-width: 0; overflow: clip; font-style: normal }
+      @keyframes spell {
+        from { opacity: 0; transform: translateY(.3em) }
+        to { opacity: 1; transform: translateY(0) }
+      }
+      @keyframes expand {
+        from { grid-template-columns: 0fr; opacity: 0 }
+        to { grid-template-columns: 1fr; opacity: 1 }
+      }
+      @keyframes fold {
+        from { grid-template-columns: 1fr; opacity: 1 }
+        45% { opacity: 0 }
+        to { grid-template-columns: 0fr; opacity: 0 }
+      }
+      @keyframes roll-out {
+        to { transform: translateY(-105%); opacity: 0 }
+      }
+      @keyframes roll-in {
+        from { transform: translateY(105%); opacity: 0 }
+        65%, to { transform: translateY(0); opacity: 1 }
+      }
+      .callsign svg {
+        width: 1em; flex: none;
+        animation: takeoff .26s .36s ease-out both, depart .52s 1.48s cubic-bezier(.55,0,1,.55) forwards,
+                   close-gap .31s var(--fold) ease-in-out forwards;
+      }
+      @keyframes takeoff {
+        from { opacity: 0; transform: translateX(-.3em) }
+        to { opacity: 1; transform: translateX(0) }
+      }
+      @keyframes depart {
+        85% { opacity: 1 }
+        to { transform: translate(55vw,-10vw) rotate(-16deg); opacity: 0 }
+      }
+      @keyframes close-gap { to { margin-right: -1.3em } }
+      .callsign em small { display: inline-block }
+      #preflight.landing span { overflow: visible }
+      #preflight.landing em { animation: none }
+      @media (prefers-reduced-motion: reduce) {
+        #preflight .callsign * { animation: none }
+        .callsign em { display: none }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="preflight" role="status" aria-label="Loading Aero JC">
+      <img src="/AEROLOGO.avif" alt="Aero JC" />
+      <div class="callsign" aria-hidden="true">
+        <span style="--i:0"><strong>L</strong><em>A</em><b><i>ima</i></b></span>
+        <span style="--i:1"><strong>O</strong><em>E</em><b><i>scar</i></b></span>
+        <span style="--i:2"><strong>A</strong><em>R</em><b><i>lfa</i></b></span>
+        <span style="--i:3"><strong>D</strong><em>O</em><b><i>elta</i></b></span>
+        <span style="--i:4"><strong>I</strong><b><i>ndia</i></b></span>
+        <span style="--i:5"><strong>N</strong><em>J</em><b><i>ovember</i></b></span>
+        <span style="--i:6"><strong>G</strong><em>C</em><b><i>olf</i></b></span>
+        <svg viewBox="0 0 32 28">
+          <path fill="currentColor" d="M31 14Q30 12 25 12H20L14 1H10L13 12 5 13 2 9H0L1 14 0 19H2L5 15 13 16 10 27H14L20 16H25Q30 16 31 14Z"/>
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

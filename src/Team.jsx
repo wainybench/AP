@@ -1,4 +1,6 @@
 // traced around everyone's heads in gal1.avif (1080 × 810). redo this if we change the photo
+import { heroPhoto } from './photos'
+
 export default function Team() {
   return <svg className="team" viewBox="0 0 1080 810" aria-hidden="true">
     <defs>
@@ -19,7 +21,7 @@ export default function Team() {
           Q115 305 89 308 Q70 308 69 327 L0 319Z"/>
       </clipPath>
     </defs>
-    <image href="gal1.avif" width="1080" height="810"/>
+    <image href={heroPhoto} width="1080" height="810"/>
     <g clipPath="url(#sky)">
       <g className="title-scroll">
         <text className="wordmark" y="326" x="540" textAnchor="middle" textLength="843" lengthAdjust="spacingAndGlyphs"

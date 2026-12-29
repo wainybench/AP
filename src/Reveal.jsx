@@ -40,7 +40,7 @@ export default function Reveal({ children, level = 'h2', className, by = 'chars'
           const paragraph = by === 'lines'
           const caption = level === 'figcaption'
           const reveal = {
-            delay,
+            delay: delay + (hero && document.querySelector('#preflight') ? .88 : 0),
             onComplete: () => { revealed.add(key) },
             scrollTrigger: {
               trigger: target,

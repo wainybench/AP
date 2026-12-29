@@ -12,8 +12,6 @@ import ansys from '../AeroJC_website_photos_labelled/AeroJC_website_photos_label
 import threeZero from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/3_Zero_logo.png'
 import step from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Sponsers/SJCE_STEP_logo.png'
 
-let titlePlayed = false
-
 const sponsors = [
   { name: 'SOLIDWORKS', logo: solidworks, url : 'https://www.solidworks.com/' },
   { name: 'Ansys', logo: ansys, url : 'https://www.ansys.com/' },
@@ -28,25 +26,6 @@ export default function Home({ scroll }) {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const find = gsap.utils.selector(page)
-      const title = find('.wordmark')[0]
-      if (!titlePlayed) {
-        // dy adds up in svg, so each letter only needs the gap from the last one
-        const letters = Array.from(title.textContent, () => ({ offset: 280 }))
-        const positionLetters = () => {
-          title.setAttribute('dy', letters.map(({ offset }, i) =>
-            offset - (letters[i - 1]?.offset ?? 0)
-          ).join(' '))
-        }
-        positionLetters()
-        gsap.to(letters, {
-          offset: 0, stagger: .065, duration: 1.25, ease: 'power4.out',
-          onUpdate: positionLetters,
-          onComplete: () => {
-            titlePlayed = true
-            title.removeAttribute('dy')
-          },
-        })
-      }
       gsap.to(find('.title-scroll'), {
         y: -95, opacity: .15, ease: 'none',
         scrollTrigger: { trigger: find('.hero')[0], start: 'top top', end: '65% top', scrub: true },
@@ -59,7 +38,6 @@ export default function Home({ scroll }) {
         y: 18, opacity: 0, stagger: .07, duration: .6, ease: 'power2.out',
         scrollTrigger: { trigger: find('.partners')[0], start: 'top 92%', once: true },
       })
-      return () => title.removeAttribute('dy')
     })
     return () => media.revert()
   }, { scope: page })
