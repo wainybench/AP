@@ -15,3 +15,4 @@ import repairs from '../AeroJC_website_photos_labelled/AeroJC_website_photos_lab
 import badge2019 from '../AeroJC_website_photos_labelled/AeroJC_website_photos_labelled/Achievement_Badges/SAE_Aero_Design_2019_California_badge.png'
 
 export { award, florida, wing, frames, texas, team2018, badge2019, team2022, team2023, display, launch, workshop, repairs, ld}
+export const heroPhoto = 'gal1.avif'
