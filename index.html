@@ -63,20 +63,6 @@
         from { transform: translateY(105%); opacity: 0 }
         65%, to { transform: translateY(0); opacity: 1 }
       }
-      .callsign svg {
-        width: 1em; flex: none;
-        animation: takeoff .26s .36s ease-out both, depart .52s 1.48s cubic-bezier(.55,0,1,.55) forwards,
-                   close-gap .31s var(--fold) ease-in-out forwards;
-      }
-      @keyframes takeoff {
-        from { opacity: 0; transform: translateX(-.3em) }
-        to { opacity: 1; transform: translateX(0) }
-      }
-      @keyframes depart {
-        85% { opacity: 1 }
-        to { transform: translate(55vw,-10vw) rotate(-16deg); opacity: 0 }
-      }
-      @keyframes close-gap { to { margin-right: -1.3em } }
       .callsign em small { display: inline-block }
       #preflight.landing span { overflow: visible }
       #preflight.landing em { animation: none }
@@ -98,9 +84,6 @@
         <span style="--i:4"><strong>I</strong><b><i>ndia</i></b></span>
         <span style="--i:5"><strong>N</strong><em>J</em><b><i>ovember</i></b></span>
         <span style="--i:6"><strong>G</strong><em>C</em><b><i>olf</i></b></span>
-        <svg viewBox="0 0 32 28">
-          <path fill="currentColor" d="M31 14Q30 12 25 12H20L14 1H10L13 12 5 13 2 9H0L1 14 0 19H2L5 15 13 16 10 27H14L20 16H25Q30 16 31 14Z"/>
-        </svg>
       </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>

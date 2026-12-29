@@ -39,7 +39,7 @@
 }
 body, h1, h2, h3, p { margin: 0 }
 a { color: inherit; text-decoration: none }
-button { border: 0; border-radius: 0; padding: 0; font: inherit; color: inherit; background: none; cursor: pointer }
+button { border: 0; padding: 0; font: inherit; color: inherit; background: none; cursor: pointer }
 a, button { transition: color .2s, background .2s, border-color .2s }
 nav a:hover, footer a:hover, footer button:hover, .archive-years button:hover { text-decoration: underline; text-underline-offset: .25em }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
@@ -58,7 +58,7 @@ header.solid { position: relative; background: var(--dark) }
 nav { position: absolute; left: 50%; transform: translateX(-50%); gap: 3vw; white-space: nowrap }
 nav a { padding: 12px 0 }
 .contact, #contact a, .preview .row a {
-  padding: 14px 24px; border: 1px solid #ffffffa8;
+  padding: 14px 24px; border-radius: 100px; border: 1px solid #ffffffa8;
   font-weight: 600; gap: 20px; white-space: nowrap;
 }
 .contact span { font-size: 21px; line-height: .9 }
@@ -84,7 +84,7 @@ nav a { padding: 12px 0 }
 .intro { font-size: clamp(17px,1.42vw,27px); max-width: 35ch; line-height: 1.35; letter-spacing: -.005em; margin-top: 15px }
 .scroll, .play, .controls button {
   display: grid; place-items: center; width: clamp(52px,4.5vw,84px); aspect-ratio: 1;
-  border: 1px solid #ffffff9c; font-size: 30px;
+  border-radius: 50%; border: 1px solid #ffffff9c; font-size: 30px;
 }
 .scroll:hover, .controls button:hover { background: var(--accent); color: var(--dark); border-color: var(--accent) }
 .film { justify-self: end; gap: 16px }
@@ -126,7 +126,7 @@ h2:not(.label, .micro), .gallery h1, #contact h3 {
   gap: clamp(10px, 1.3vw, 24px);
 }
 .photo-grid button {
-  overflow: hidden;
+  overflow: hidden; border-radius: clamp(8px, 1vw, 16px);
   aspect-ratio: 4/3; background: #e6e8e3; cursor: zoom-in;
 }
 .photo-grid img { height: 100%; transition: transform .4s ease }

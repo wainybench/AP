@@ -56,7 +56,7 @@ export default function App() {
   }, [scroll])
 
   useLayoutEffect(() => {
-    document.title = gallery ? 'Gallery — Aero JC' : 'Aero JC — Aeromodelling Club, SJCE Mysuru'
+    document.title = gallery ? 'Gallery — Aero JC' : 'Aero JC'
     const section = document.getElementById(hash.slice(1))
     scroll(section || 0, !section)
   }, [hash, gallery, scroll])
