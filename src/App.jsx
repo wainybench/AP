@@ -3,7 +3,7 @@ import useSmoothScroll from './useSmoothScroll'
 import Home from './Home'
 import Gallery from './Gallery'
 
-const links = { '#club':'The club', '#achievements':'Achievements', '#team':'Team', '#gallery':'Gallery', '#sponsors':'Sponsors' }
+const links = { '#club':'The club', '#achievements':'Achievements', '#team':'Team', '#gallery':'Gallery', '#sponsors':'Sponsors' , "#contact":"Contact Us"}
 
 function startEdgeDrag(event, scroll) {
   if (event.pointerType !== 'mouse' || event.button !== 0) return
@@ -72,16 +72,16 @@ export default function App() {
         {Object.entries(links).map(([href,label]) =>
           <a key={href} href={href}>{label}</a>)}
       </nav>
-      <a className="contact" href="#contact" onClick={() => setOpen(false)}>Contact us <span>↗</span></a>
+      {/* <a className="contact" href="#contact" onClick={() => setOpen(false)}>Get in touc<span>↗</span></a> */}
       <button className="menu" aria-controls="navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
     </header>
     {gallery ? <Gallery/> : <Home scroll={scroll}/>}
     <footer>
       <a className="brand" href="#club"><img src="AEROLOGO.avif" alt="Aero JC home"/></a>
       <a className="brand" href="https://www.jssstuniv.in/"><img src="UniLogo.avif" alt="Aero JC home"/></a>
-      <p>AeroJC  <br/>SJCE, Mysuru<br/>Proj by <a href="https://github.com/wainybench/"><u>Mac</u></a> ;D</p>
-      <a href="https://www.aerojc.in/">Official website ↗</a>
-      <button onClick={() => scroll(0)}>Back to top ↑</button>
+      <p>@2026 AeroJC. All rights reserved.<br/>SJCE, Mysuru<br/>Project by <a href="https://github.com/wainybench/"><u>Mac</u></a> ;D</p>
+      <a href="https://www.aerojc.in/">Official website</a>
+      <button onClick={() => scroll(0)}>Back to top</button>
     </footer>
   </>
 }

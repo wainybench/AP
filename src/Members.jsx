@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { faculty, students } from './members.js'
-import Reveal from './Reveal'
 import './members.css'
 
 function Roster({ people, label, className }) {
@@ -21,14 +20,19 @@ function Roster({ people, label, className }) {
   </ul>
 }
 
+const revealed = new Set()
+
 export default function Members() {
   const section = useRef(null)
   useGSAP(() => {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      for (const item of section.current.querySelectorAll('li, .club-photo img')) {
+      for (const item of section.current.querySelectorAll('.members-heading, li, .club-photo')) {
+        const key = item.textContent
+        if (revealed.has(key)) continue
         gsap.from(item, {
-          y: 30, opacity: 100, duration: .8, ease: 'power2.out',
+          y: 30, opacity: 0, duration: .8, ease: 'power2.out',
+          onComplete: () => { revealed.add(key) },
           scrollTrigger: { trigger: item, start: 'top 95%', once: true },
         })
       }
@@ -38,13 +42,13 @@ export default function Members() {
 
   return <section id="team" className="members pad" ref={section} aria-label="Aero JC team">
     <div className="members-heading">
-      <Reveal>Meet the core</Reveal>
+      <h2>The people behind the planes</h2>
       <p className="micro">2026–27</p>
     </div>
     <Roster people={faculty} label="Faculty" className="faculty"/>
     <Roster people={students} label="Student core" className="students"/>
     <div className="club-photo">
-      <Reveal level="h3">40+ students. One team.</Reveal>
+      <h3>40+ students. One team.</h3>
       <img src="gallery/large_team_group_on_lawn.webp" alt="Aero JC members together on the campus lawn" loading="lazy"/>
     </div>
   </section>
