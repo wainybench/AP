@@ -11,51 +11,81 @@
         display: grid; justify-items: center; align-content: center; gap: 26px;
         background: var(--dark, #07182b); color: white;
       }
-      #preflight img { width: 96px; height: 96px; object-fit: contain }
+      #preflight img {
+        position: absolute; top: 1.3vw; left: var(--edge, 4.6vw);
+        width: clamp(60px,5.25vw,94px);
+      }
+      @media(max-width:800px) {
+        #preflight img { top: 14px; left: 6vw }
+      }
       .callsign {
-        display: flex; justify-content: center; gap: .32em;
-        font: 900 min(4.7vw, 72px, 8vh)/1.25 var(--display, Impact, sans-serif);
-        animation: make-room .65s 1s cubic-bezier(.22,1,.36,1) both;
+        display: flex; align-items: center; gap: .3em;
+        font: 900 min(6vw, 84px, 9vh)/1.25 var(--display, Impact, sans-serif);
+        --fold: 1.98s;
+        --swap: 2.25s;
       }
       .callsign span {
-        display: flex;
-        animation: spell .35s calc(var(--i) * .1s) ease-out both;
+        display: grid; align-items: baseline; overflow: clip;
+        animation: spell .22s calc(var(--i) * .05s) ease-out both;
+      }
+      .callsign strong, .callsign em {
+        grid-area: 1 / 1; font: inherit; text-align: center;
+        animation: roll-out .32s calc(var(--swap) + var(--i) * .025s) ease-in both;
+      }
+      .callsign em {
+        animation-name: roll-in;
+        animation-duration: .43s;
+        animation-timing-function: ease-out;
       }
       .callsign b {
-        display: grid; font-weight: inherit;
-        animation: expand 1s calc(1.25s + var(--i) * .16s) both;
+        grid-area: 1 / 2; display: grid; font-size: .64em; font-weight: inherit;
+        animation: expand .54s calc(.54s + var(--i) * .09s) cubic-bezier(.55,.05,.3,1) both,
+                   fold .31s var(--fold) ease-in-out forwards;
       }
-      .callsign i { overflow: hidden; font-style: normal; font-weight: inherit }
+      .callsign i { min-width: 0; overflow: clip; font-style: normal }
       @keyframes spell {
         from { opacity: 0; transform: translateY(.3em) }
         to { opacity: 1; transform: translateY(0) }
       }
-      @keyframes make-room {
-        from { transform: scale(1.6) }
-        to { transform: scale(1) }
-      }
       @keyframes expand {
         from { grid-template-columns: 0fr; opacity: 0 }
-        48%, to { grid-template-columns: 1fr; opacity: 1 }
+        to { grid-template-columns: 1fr; opacity: 1 }
       }
-      #preflight svg { width: 180px }
-      #preflight path { animation: takeoff 1.6s ease-in-out infinite }
+      @keyframes fold {
+        from { grid-template-columns: 1fr; opacity: 1 }
+        45% { opacity: 0 }
+        to { grid-template-columns: 0fr; opacity: 0 }
+      }
+      @keyframes roll-out {
+        to { transform: translateY(-105%); opacity: 0 }
+      }
+      @keyframes roll-in {
+        from { transform: translateY(105%); opacity: 0 }
+        65%, to { transform: translateY(0); opacity: 1 }
+      }
+      .callsign svg {
+        width: 1em; flex: none;
+        animation: takeoff .26s .36s ease-out both, depart .52s 1.48s cubic-bezier(.55,0,1,.55) forwards,
+                   close-gap .31s var(--fold) ease-in-out forwards;
+      }
       @keyframes takeoff {
-        from { transform: translateX(-32px) }
-        to { transform: translateX(240px) }
+        from { opacity: 0; transform: translateX(-.3em) }
+        to { opacity: 1; transform: translateX(0) }
       }
-      #root:not(:empty) + #preflight {
-        opacity: 0; visibility: hidden; pointer-events: none;
-        transition: opacity .24s ease-out, visibility 0s .24s;
+      @keyframes depart {
+        85% { opacity: 1 }
+        to { transform: translate(55vw,-10vw) rotate(-16deg); opacity: 0 }
       }
-      #root:not(:empty) + #preflight path { animation-play-state: paused }
+      @keyframes close-gap { to { margin-right: -1.3em } }
+      .callsign em small { display: inline-block }
+      #preflight.landing span { overflow: visible }
+      #preflight.landing em { animation: none }
       @media (prefers-reduced-motion: reduce) {
-        .callsign, .callsign span, .callsign b { animation: none }
-        #preflight path { animation: none; transform: translateX(104px) }
-        #root:not(:empty) + #preflight { transition: none }
+        #preflight .callsign * { animation: none }
+        .callsign em { display: none }
       }
     </style>
-    <script type="module" crossorigin src="/AP/assets/index-Ct9JtmK6.js"></script>
+    <script type="module" crossorigin src="/AP/assets/index-WwD1pL3V.js"></script>
     <link rel="stylesheet" crossorigin href="/AP/assets/index-CDAvgC1W.css">
   </head>
   <body>
@@ -63,18 +93,17 @@
     <div id="preflight" role="status" aria-label="Loading Aero JC">
       <img src="/AP/AEROLOGO.avif" alt="Aero JC" />
       <div class="callsign" aria-hidden="true">
-        <span style="--i:0">L<b><i>ima</i></b></span>
-        <span style="--i:1">O<b><i>scar</i></b></span>
-        <span style="--i:2">A<b><i>lfa</i></b></span>
-        <span style="--i:3">D<b><i>elta</i></b></span>
-        <span style="--i:4">I<b><i>ndia</i></b></span>
-        <span style="--i:5">N<b><i>ovember</i></b></span>
-        <span style="--i:6">G<b><i>olf</i></b></span>
+        <span style="--i:0"><strong>L</strong><em>A</em><b><i>ima</i></b></span>
+        <span style="--i:1"><strong>O</strong><em>E</em><b><i>scar</i></b></span>
+        <span style="--i:2"><strong>A</strong><em>R</em><b><i>lfa</i></b></span>
+        <span style="--i:3"><strong>D</strong><em>O</em><b><i>elta</i></b></span>
+        <span style="--i:4"><strong>I</strong><b><i>ndia</i></b></span>
+        <span style="--i:5"><strong>N</strong><em>J</em><b><i>ovember</i></b></span>
+        <span style="--i:6"><strong>G</strong><em>C</em><b><i>olf</i></b></span>
+        <svg viewBox="0 0 32 28">
+          <path fill="currentColor" d="M31 14Q30 12 25 12H20L14 1H10L13 12 5 13 2 9H0L1 14 0 19H2L5 15 13 16 10 27H14L20 16H25Q30 16 31 14Z"/>
+        </svg>
       </div>
-      <svg viewBox="0 0 240 28" aria-hidden="true">
-        <line x2="240" y1="14" y2="14" stroke="currentColor" stroke-dasharray="6 6" opacity=".45"/>
-        <path fill="currentColor" d="M31 14Q30 12 25 12H20L14 1H10L13 12 5 13 2 9H0L1 14 0 19H2L5 15 13 16 10 27H14L20 16H25Q30 16 31 14Z"/>
-      </svg>
     </div>
   </body>
 </html>
